@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUML BSCS Attendance Planner</title>
+    <link rel="stylesheet" href="./Styles.css">
+    <link rel="icon" type="image/x-icon" href="/Assets/Numl-Attendance-Logo.png">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <img src="./Assets/Numl-Logo.png" id="Numl-Logo">
+                </div>
+                <div>
+                    <h1>NUML BSCS Attendance Planner</h1>
+                    <p class="subtitle">National University of Modern Languages - Computer Science</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
+                <div id="pakistanTime" style="text-align: center; padding: 8px 16px; background: white; border-radius: 8px; border: 2px solid var(--border);"></div>
+                <span id="userGreeting" style="color: var(--text-secondary); font-weight: 500;"></span>
+                <button onclick="showTodaySchedule()" style="padding: 8px 20px; background: linear-gradient(135deg, var(--accent) 0%, #c49b2e 100%); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(212, 175, 55, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(212, 175, 55, 0.3)'">
+                    📅 Today's Classes
+                </button>
+                <button onclick="logout()" style="padding: 8px 20px; background: white; border: 2px solid var(--border); border-radius: 8px; color: var(--primary); font-weight: 600; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+        
+        <div class="info-banner">
+            <div class="info-icon">🔔</div>
+            <div class="info-text">
+                <strong>Smart Notifications Enabled!</strong> You'll receive alerts 10 minutes before each class based on Pakistan Time. Track live with +/− buttons.
+            </div>
+        </div>
+        
+        <div class="main-grid">
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">➕</div>
+                        <h2 class="card-title">Add Course</h2>
+                    </div>
+                    
+                    <form id="courseForm">
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester I</option>
+                                <option value="2">Semester II</option>
+                                <option value="3">Semester III</option>
+                                <option value="4">Semester IV</option>
+                                <option value="5">Semester V</option>
+                                <option value="6">Semester VI</option>
+                                <option value="7">Semester VII</option>
+                                <option value="8">Semester VIII</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="courseSelect">Course</label>
+                            <select id="courseSelect" required disabled>
+                                <option value="">Select a semester first</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <span>➕</span> Add Course
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📚</div>
+                        <h2 class="card-title">My Courses</h2>
+                    </div>
+                    
+                    <div id="coursesList" class="courses-list">
+                        <div class="empty-state">
+                            <div class="empty-icon">📖</div>
+                            <div class="empty-text">No courses added yet. Start by adding your first course!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card summary-card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <h2 class="card-title">Overall Summary</h2>
+                </div>
+                
+                <div class="summary-grid" id="summaryGrid">
+                    <div class="summary-item">
+                        <div class="summary-value" id="totalCourses">0</div>
+                        <div class="summary-label">Total Courses</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="avgAttendance">0%</div>
+                        <div class="summary-label">Average Attendance</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="safeCourses">0</div>
+                        <div class="summary-label">Safe Courses (≥75%)</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="riskyCourses">0</div>
+                        <div class="summary-label">At-Risk Courses</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./Scripts.js"></script>
+</body>
+</html>

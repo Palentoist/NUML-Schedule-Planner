@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUML BSCS Attendance Tracker - Login</title>
+    <link rel="stylesheet" href="./Login&SignupStyles.css">
+    <link rel="icon" type="image/x-icon" href="/Assets/Numl-Attendance-Logo.png">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Login Form -->
+        <div id="loginForm" class="auth-card">
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <img src="./Assets/Numl-Logo.png" id="Numl-Logo">
+                </div>
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Track your attendance with ease</p>
+                <p class="university-name">National University of Modern Languages</p>
+            </div>
+
+            <div class="error-message" id="loginError"></div>
+
+            <form class="form-container" id="loginFormElement">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📧</span>
+                        <input type="email" id="loginEmail" placeholder="student@numl.edu.pk" required
+                            autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required
+                            autocomplete="current-password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span>Sign In</span>
+                    <span>→</span>
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>Don't have an account?</span>
+            </div>
+
+            <div class="auth-switch">
+                <a href="#" onclick="showSignup(); return false;">Create an account</a>
+            </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signupForm" class="auth-card hidden">
+            <div class="logo-section">
+                <div class="logo-circle">N</div>
+                <h1 class="auth-title">Create Account</h1>
+                <p class="auth-subtitle">Start tracking your attendance today</p>
+                <p class="university-name">National University of Modern Languages</p>
+            </div>
+
+            <div class="error-message" id="signupError"></div>
+            <div class="success-message" id="signupSuccess"></div>
+
+            <form class="form-container" id="signupFormElement">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="signupName" placeholder="Muhammad Ahmed" required autocomplete="name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📧</span>
+                        <input type="email" id="signupEmail" placeholder="student@numl.edu.pk" required
+                            autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="signupPassword" placeholder="Create a strong password" required
+                            autocomplete="new-password" minlength="6">
+                        <button type="button" class="password-toggle" onclick="togglePassword('signupPassword')">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPasswordConfirm">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="signupPasswordConfirm" placeholder="Re-enter your password" required
+                            autocomplete="new-password" minlength="6">
+                        <button type="button" class="password-toggle" onclick="togglePassword('signupPasswordConfirm')">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span>Create Account</span>
+                    <span>→</span>
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>Already have an account?</span>
+            </div>
+
+            <div class="auth-switch">
+                <a href="#" onclick="showLogin(); return false;">Sign in instead</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="./Login&SignupScript.js"></script>
+</body>
+
+</html>
