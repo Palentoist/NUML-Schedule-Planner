@@ -229,7 +229,7 @@ let currentUser = null;
 function checkAuth() {
     const userStr = localStorage.getItem('numlCurrentUser');
     if (!userStr) {
-        window.location.href = 'index.html';
+        window.location.href = 'Login&Signup.html';
         return false;
     }
     currentUser = JSON.parse(userStr);
@@ -251,7 +251,7 @@ function checkAuth() {
 function logout() {
     if (confirm('Are you sure you want to logout?')) {
         localStorage.removeItem('numlCurrentUser');
-        window.location.href = 'index.html';
+        window.location.href = 'Login&Signup.html';
     }
 }
 
