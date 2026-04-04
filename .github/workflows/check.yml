@@ -8,5 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: List files
-        run: ls -la
+      - name: Check if index.html exists
+        run: |
+          if [ -f "index.html" ]; then
+            echo "✅ Site has index.html"
+          else
+            echo "❌ Missing index.html"
+            exit 1
+          fi
